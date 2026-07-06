@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 
-// 1. Компонент для отображения основной информации (Использует PROPS)
 const GameInfo = ({ title, developer, genre, releaseYear }) => {
   return (
       <div style={{ border: '1px solid #ccc', padding: '15px', marginBottom: '10px', borderRadius: '5px' }}>
@@ -12,9 +11,7 @@ const GameInfo = ({ title, developer, genre, releaseYear }) => {
   );
 };
 
-// 2. Компонент для отзывов с использованием состояния (Использует STATE и PROPS)
 const GameReviews = ({ reviews }) => {
-  // Состояние для отображения/скрытия отзывов
   const [showReviews, setShowReviews] = useState(true);
 
   return (
@@ -40,7 +37,6 @@ const GameReviews = ({ reviews }) => {
   );
 };
 
-// 3. Главный компонент приложения (App)
 function App() {
   const gameData = {
     title: "Grand Theft Auto V / Online",
@@ -57,16 +53,12 @@ function App() {
   return (
       <div style={{ maxWidth: '600px', margin: '20px auto', fontFamily: 'sans-serif', padding: '0 10px' }}>
         <h1>Моя любимая игра</h1>
-
-        {/* Передаем данные через пропсы в первый компонент */}
         <GameInfo
             title={gameData.title}
             developer={gameData.developer}
             genre={gameData.genre}
             releaseYear={gameData.releaseYear}
         />
-
-        {/* Передаем массив отзывов во второй компонент */}
         <GameReviews reviews={gameData.reviews} />
       </div>
   );
